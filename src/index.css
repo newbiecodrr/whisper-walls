@@ -1,0 +1,145 @@
+/* === PHASE 1: Design tokens + custom utilities ===
+   Added: Tailwind v4 @theme with our full color palette, font families,
+   and custom CSS classes for the paper/zine aesthetic.
+
+   In Tailwind v4, we don't use tailwind.config.js anymore.
+   Instead, all our design tokens go right here in CSS using @theme.
+   This makes every token available as a Tailwind utility automatically —
+   for example, --color-paper becomes bg-paper, text-paper, etc. */
+
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+   DESIGN TOKENS
+   Our entire color palette and font stack.
+   No blue, no purple, no gradients — warm paper
+   and ink tones only.
+   ────────────────────────────────────────────── */
+@theme {
+  --color-paper: #F6F1E7;
+  --color-paper-card: #FBF8F2;
+  --color-ink: #2B2521;
+  --color-ink-soft: #6B6259;
+  --color-accent: #C8553D;
+  --color-accent-soft: #E8C4B8;
+  --color-line: #DDD4C4;
+  --color-success: #5C7A5C;
+  --color-danger: #8B2E2E;
+
+  /* each font has a role:
+     heading = editorial headlines (Fraunces)
+     body = confession/paragraph text (Newsreader)
+     mono = UI elements, buttons, timestamps (JetBrains Mono) */
+  --font-heading: 'Fraunces', serif;
+  --font-body: 'Newsreader', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ──────────────────────────────────────────────
+   BASE STYLES
+   ────────────────────────────────────────────── */
+@layer base {
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+/* ──────────────────────────────────────────────
+   CUSTOM UTILITY CLASSES
+   These add the paper/zine texture that makes
+   this project look handmade, not generic SaaS.
+   ────────────────────────────────────────────── */
+
+/* paper-shadow: neumorphic soft embossed look */
+.paper-shadow {
+  box-shadow:
+    6px 6px 12px rgba(43, 37, 33, 0.06),
+    -6px -6px 12px rgba(255, 255, 255, 0.8);
+}
+
+/* deeper shadow for hover — card "lifts off" the wall */
+.paper-shadow-hover {
+  box-shadow:
+    8px 8px 16px rgba(43, 37, 33, 0.08),
+    -8px -8px 16px rgba(255, 255, 255, 0.9);
+}
+
+/* inset shadow for active/pressed button states */
+.paper-shadow-active {
+  box-shadow:
+    inset 4px 4px 8px rgba(43, 37, 33, 0.06),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+}
+
+/* colored neumorphic shadows for buttons (e.g. accent color) */
+.colored-shadow {
+  box-shadow:
+    6px 6px 12px rgba(43, 37, 33, 0.2),
+    -4px -4px 10px rgba(255, 255, 255, 0.15);
+}
+.colored-shadow-hover {
+  box-shadow:
+    8px 8px 16px rgba(43, 37, 33, 0.25),
+    -6px -6px 12px rgba(255, 255, 255, 0.2);
+}
+.colored-shadow-active {
+  box-shadow:
+    inset 4px 4px 8px rgba(43, 37, 33, 0.25),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.15);
+}
+
+/* grain-overlay: subtle noise texture over the page background.
+   Makes flat colors feel like real paper instead of a blank screen.
+   Uses an inline SVG filter — no extra image file needed.
+   pointer-events: none so you can still click through it. */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* notebook-lines: ruled paper effect for the composer textarea */
+.notebook-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    var(--color-line) 31px,
+    var(--color-line) 32px
+  );
+  background-position: 0 8px;
+  line-height: 32px;
+}
+
+/* bracket-btn: the [ bracket ] button style used everywhere.
+   JetBrains Mono font + letter spacing to feel "coded" */
+.bracket-btn {
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* subtle custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background-color: var(--color-line); border-radius: 3px; }
